@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todos — CRUD básico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <h1>Todos — CRUD</h1>
+    </div>
+    <div class="conn">
+      <span class="muted small">Base</span>
+      <input id="baseUrl" type="url" value="https://todoapitest.juansegaliz.com" />
+      <span class="muted small">Endpoint</span>
+      <input id="endpoint" value="/Todos" />
+      <button id="saveCfg" class="btn primary">Guardar</button>
+      <button id="reload" class="btn">Refrescar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Búsqueda por ID y acciones directas -->
+    <section class="card">
+      <div class="row">
+        <div class="group">
+          <label class="field">
+            <span>Buscar / Editar / Eliminar por ID</span>
+            <input id="idInput" type="number" min="0" placeholder="Ej: 634" />
+          </label>
+          <div class="actions">
+            <button id="btnGet" class="btn">Buscar ID</button>
+            <button id="btnEditById" class="btn">Editar ID</button>
+            <button id="btnDeleteById" class="btn danger">Eliminar ID</button>
+          </div>
+        </div>
+        <div class="group">
+          <div class="muted small">Endpoint actual:</div>
+          <div id="currentEndpoint" class="code"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de listado -->
+    <section class="card">
+      <div class="table-head">
+        <h2>Listado</h2>
+        <div class="right">
+          <input id="q" class="input" type="search" placeholder="Filtrar local (texto)..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th data-sort="id">ID</th>
+              <th data-sort="title">Título</th>
+              <th data-sort="description">Descripción</th>
+              <th data-sort="isCompleted">Estado</th>
+              <th data-sort="priority">Prioridad</th>
+              <th data-sort="dueAt">Vence</th>
+              <th data-sort="createdAt">Creado</th>
+              <th data-sort="updatedAt">Actualizado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <!-- filas -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Diagnóstico (última solicitud) -->
+    <section class="card">
+      <details>
+        <summary><strong>Diagnóstico</strong> (última solicitud)</summary>
+        <div class="diag">
+          <div><b>Método:</b> <span id="dMethod" class="code">—</span></div>
+          <div><b>URL:</b> <span id="dUrl" class="code">—</span></div>
+          <div><b>Estado:</b> <span id="dStatus" class="code">—</span></div>
+          <pre id="dBody" class="codeblock">// respuesta</pre>
+        </div>
+      </details>
+      <p class="muted small">
+        Si ves “Failed to fetch”, es por <b>CORS</b>. Sirve estos archivos desde el mismo dominio de la API
+        o usa un proxy (ej: Nginx/Express que reenvíe a <code>https://todoapitest.juansegaliz.com</code>).
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal editar -->
+  <dialog id="dlg">
+    <form method="dialog" id="form" class="form">
+      <h3>Editar</h3>
+
+      <div class="grid">
+        <label class="field">
+          <span>ID (solo lectura)</span>
+          <input id="f_id" readonly />
+        </label>
+
+        <label class="field">
+          <span>Título</span>
+          <input id="f_title" required />
+        </label>
+
+        <label class="field">
+          <span>Descripción</span>
+          <textarea id="f_description" rows="3"></textarea>
+        </label>
+
+        <label class="checkbox">
+          <input id="f_isCompleted" type="checkbox" />
+          <span>Completado</span>
+        </label>
+
+        <label class="field">
+          <span>Prioridad (número)</span>
+          <input id="f_priority" type="number" />
+        </label>
+
+        <label class="field">
+          <span>Fecha límite (dueAt)</span>
+          <input id="f_dueAt" type="datetime-local" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="cancel">Cancelar</button>
+        <button type="submit" class="btn primary" id="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <div id="loading" class="loading hidden"><div class="spinner"></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
